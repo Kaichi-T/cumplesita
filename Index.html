@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños Estefy</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffb6e6, #ffe6f7);
+      overflow-x: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #ff4fa3;
+      margin-top: 50px;
+      animation: pop 1.5s ease-in-out infinite;
+    }
+    @keyframes pop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .sub {
+      font-size: 1.5rem;
+      color: #ff2e85;
+      margin-bottom: 30px;
+      animation: fade 2s ease-in-out infinite;
+    }
+    @keyframes fade {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .globo {
+      position: absolute;
+      bottom: -502px; /*MAS ABAJO DE LA FOTO*/
+      width: 150px;
+      animation: subir 15s linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-300vh) scale(1.1); opacity: 0.3; }
+    }
+
+    .mensaje {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: auto;
+      color: #c4006c;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .mensaje2 {
+      font-size: 1rem;
+      max-width: 500px;
+      margin: auto;
+      color: #c4006c;
+      padding: 50px;
+      line-height: 1.6;
+    }
+
+    /* Explosión */
+    #explosion {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255,255,255,0.8);
+      z-index: 9999;
+      font-size: 80px;
+      animation: boom 0.6s ease-out;
+    }
+
+    @keyframes boom {
+      0% { transform: scale(0); opacity: 1; }
+      70% { transform: scale(3); opacity: 1; }
+      100% { transform: scale(4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="musica">
+    <source src="https://files.catbox.moe/1rhepm.mp3" type="audio/mpeg" />
+  </audio>
+
+  <h1>🎉 ¡Feliz Cumpleaños Estefy! 🎉</h1>
+  <div class="sub">Hoy es un día muy especial ✨</div>
+
+  <p class="mensaje">
+    Que este nuevo año de vida esté lleno de alegría, amor, éxito y sueños cumplidos.<br>
+    Te mereces lo mejor del mundo preciosa 💖🎂
+  </p>
+
+  <!-- Globos -->
+  <img class="globo" style="left: 15%; animation-delay: 0s;"
+    src="https://files.catbox.moe/wdpr3n.png" />
+
+  <img class="globo" style="left: 45%; animation-delay: 3s;"
+    src="https://files.catbox.moe/wdpr3n.png" />
+
+  <img class="globo" style="left: 75%; animation-delay: 6s;"
+    src="https://files.catbox.moe/wdpr3n.png" />
+
+  <button id="btn" style="
+    padding:15px 25px;
+    font-size:1.2rem;
+    background:#ff4fa3;
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:250px;">
+    🎁 Presióname
+  </button>
+
+  <div id="foto" style="display:none; margin-top:-300px;">
+    <img src="https://files.catbox.moe/ud5fkd.jpg" style="width:300px; border-radius:20px;">
+  </div>
+
+  <!-- Explosión -->
+  <div id="explosion">💥</div>
+
+  <div id="msg" style="display:none; margin-top: -615px;">
+    <p class="mensaje2">
+       Te amo mucho preciosa<3
+  </div>
+
+<script>
+  const btn = document.getElementById('btn');
+  const foto = document.getElementById('foto');
+  const musica = document.getElementById('musica');
+  const explosion = document.getElementById('explosion');
+  const msg = document.getElementById('msg');
+
+  musica.volume = 1.0;
+
+  btn.onclick = () => {
+
+    musica.pause();
+    musica.currentTime = 0;
+    musica.play().catch(() => {
+      alert("Toca otra vez si no suena la música (Chrome la bloqueó)");
+    });
+
+    // Explosión
+    explosion.style.display = "flex";
+    setTimeout(() => explosion.style.display = "none", 600);
+
+    // Animación del botón
+    btn.style.transition = '0.3s';
+    btn.style.transform = 'scale(1.3)';
+    setTimeout(() => {
+      btn.style.transform = 'scale(0)';
+    }, 200);
+
+    // mostrar mensaje2
+    setTimeout(() => {
+      msg.style.display = 'block';
+    }, 550);
+
+    // Mostrar foto
+    setTimeout(() => {
+      foto.style.display = 'block';
+    }, 500);
+  };
+</script>
+
+</body>
+</html>
